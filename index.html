@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO FRIENDS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <header>
+    <div class="logo">UNO <span>FRIENDS</span></div>
+    <div class="online">
+      <span class="dot"></span> ONLINE
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen">
+      <div class="hero">
+        <div class="hero-label">MULTIPLAYER CARD GAME</div>
+        <h1>PLAY WITH<br><span>YOUR FRIENDS</span></h1>
+        <p>Do‘stlaringni chaqir va UNO o‘yinida g‘alaba qozon!</p>
+      </div>
+
+      <div class="menu-card">
+        <label>O‘YINCHI ISMING</label>
+        <input id="playerName" placeholder="Ismingizni kiriting" maxlength="15">
+
+        <button class="primary" onclick="createRoom()">
+          ✦ YANGI XONA YARATISH
+        </button>
+
+        <div class="or">YOKI</div>
+
+        <input id="roomCode" placeholder="XONA KODINI KIRITING" maxlength="6">
+        <button class="secondary" onclick="joinRoom()">
+          XONAGA QO‘SHILISH →
+        </button>
+        <p id="homeMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen hidden">
+      <div class="panel">
+        <div class="top-info">
+          <div>
+            <small>XONA KODI</small>
+            <h1 id="displayCode">------</h1>
+          </div>
+          <button class="copy" onclick="copyCode()">KODNI NUSXALASH</button>
+        </div>
+
+        <h2>O‘YINCHILAR</h2>
+        <div id="playerList"></div>
+
+        <p id="lobbyMessage">Do‘stlaringizni kuting...</p>
+        <button id="startButton" class="primary hidden" onclick="startGame()">
+          O‘YINNI BOSHLASH
+        </button>
+        <button class="secondary" onclick="leaveRoom()">CHIQISH</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="game-top">
+        <div class="room-tag">ROOM: <b id="gameCode"></b></div>
+        <div id="turnText">O‘yin boshlanmoqda...</div>
+      </div>
+
+      <div id="opponents" class="opponents"></div>
+
+      <div class="table-area">
+        <div class="deck-area">
+          <div class="deck-back" onclick="drawCard()">
+            <span>UNO</span>
+          </div>
+          <small>OLISH</small>
+        </div>
+
+        <div class="discard-area">
+          <div id="discardCard"></div>
+          <small>STOL KARTASI</small>
+        </div>
+
+        <div id="gameColor" class="color-indicator"></div>
+      </div>
+
+      <div id="gameMessage" class="game-message">
+        Kartalaringizni o‘ynang!
+      </div>
+
+      <div class="hand-title">
+        <span>SIZNING KARTALARINGIZ</span>
+        <span id="cardCount">0 ta karta</span>
+      </div>
+
+      <div id="myHand" class="my-hand"></div>
+
+      <div class="game-actions">
+        <button class="uno-button" onclick="sayUno()">UNO!</button>
+        <button class="secondary" onclick="leaveRoom()">CHIQISH</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="colorModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>RANG TANLANG</h2>
+      <div class="color-options">
+        <button class="red" onclick="chooseColor('red')"></button>
+        <button class="blue" onclick="chooseColor('blue')"></button>
+        <button class="green" onclick="chooseColor('green')"></button>
+        <button class="yellow" onclick="chooseColor('yellow')"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="winnerModal" class="modal hidden">
+    <div class="modal-card">
+      <h1>🏆 G‘OLIB!</h1>
+      <h2 id="winnerName"></h2>
+      <button class="primary" onclick="leaveRoom()">MENYUGA QAYTISH</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
